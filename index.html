@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VisionWeb Labs | Collaborate With Us</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(0, 180, 255, 0.22), transparent 30%),
+        radial-gradient(circle at top right, rgba(255, 0, 200, 0.22), transparent 30%),
+        linear-gradient(135deg, #020617, #070b22, #050716);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 28px 22px 35px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 55px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #00d4ff, #7c3cff, #ff2bd6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      box-shadow: 0 0 28px rgba(145, 80, 255, 0.55);
+    }
+
+    .brand h2 {
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: #c026d3;
+    }
+
+    .insta-top {
+      text-decoration: none;
+      color: white;
+      padding: 12px 20px;
+      border: 1px solid rgba(255, 43, 214, 0.7);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      box-shadow: 0 0 20px rgba(255, 43, 214, 0.22);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 45px;
+      margin-bottom: 45px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 82px);
+      line-height: 1.03;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      display: block;
+      background: linear-gradient(90deg, #00c8ff, #7c3cff, #ff2bd6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 630px;
+      color: #cbd5e1;
+      font-size: 19px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .handle-box,
+    .dm-btn {
+      min-height: 66px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .handle-box {
+      padding: 12px 22px;
+      border: 1px solid rgba(0, 200, 255, 0.5);
+      color: #38bdf8;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .dm-btn {
+      padding: 12px 34px;
+      color: white;
+      background: linear-gradient(135deg, #0099ff, #7c3cff, #ff2bd6);
+      box-shadow: 0 0 35px rgba(124, 58, 237, 0.45);
+      transition: 0.3s;
+    }
+
+    .dm-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 45px rgba(255, 43, 214, 0.6);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 34px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 0 60px rgba(0, 200, 255, 0.15);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at top, rgba(255, 43, 214, 0.25), transparent 45%);
+      pointer-events: none;
+    }
+
+    .device {
+      position: relative;
+      border-radius: 28px;
+      padding: 26px;
+      background: linear-gradient(145deg, #101936, #060914);
+      border: 1px solid rgba(0, 200, 255, 0.25);
+      min-height: 320px;
+    }
+
+    .device h3 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .device h3 span {
+      color: #22d3ee;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      padding: 18px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: #ff4fd8;
+    }
+
+    .stat small {
+      color: #cbd5e1;
+    }
+
+    .section {
+      margin-top: 35px;
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .section h2 {
+      font-size: 34px;
+      margin-bottom: 22px;
+    }
+
+    .section h2 span {
+      color: #8b5cf6;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .service-card,
+    .skill-card {
+      border-radius: 20px;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      transition: 0.3s;
+    }
+
+    .service-card:hover,
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: #22d3ee;
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.18);
+    }
+
+    .icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3,
+    .skill-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .service-card p,
+    .skill-card p {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .collab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .cta {
+      margin-top: 35px;
+      padding: 32px;
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(0, 153, 255, 0.14), rgba(255, 43, 214, 0.18)),
+        rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 43, 214, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      box-shadow: 0 0 45px rgba(255, 43, 214, 0.18);
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+      font-size: 17px;
+    }
+
+    .footer {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #94a3b8;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 950px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .services,
+      .collab-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 20px 14px 30px;
+      }
+
+      .header {
+        margin-bottom: 35px;
+      }
+
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+        font-size: 25px;
+      }
+
+      .brand h2 {
+        font-size: 21px;
+      }
+
+      .insta-top {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .handle-box,
+      .dm-btn {
+        width: 100%;
+      }
+
+      .services,
+      .collab-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 22px 16px;
+      }
+
+      .cta {
+        padding: 24px 18px;
+      }
+
+      .cta h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">V</div>
+        <h2>VisionWeb <span>Labs</span></h2>
+      </div>
+
+      <a class="insta-top" href="https://www.instagram.com/visionweb_labs/" target="_blank">
+        Instagram: @visionweb_labs
+      </a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>
+          Have Skills?
+          <span class="gradient-text">Let’s Collaborate</span>
+        </h1>
+
+        <p>
+          Got coding, design, marketing, content, or creative skills?
+          Let’s build websites, brands, and digital projects together.
+          If you are interested to work with VisionWeb Labs, message us on Instagram.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="handle-box" href="https://www.instagram.com/visionweb_labs/" target="_blank">
+            @visionweb_labs
+          </a>
+
+          <a class="dm-btn" href="https://www.instagram.com/visionweb_labs/" target="_blank">
+            DM on Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="device">
+          <h3>
+            We Create <span>Modern Websites</span>, Brands & Digital Solutions
+          </h3>
+
+          <p>
+            Website development, landing pages, portfolio websites, business websites,
+            UI/UX design, branding, and digital presence setup.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>Web</strong>
+              <small>Development</small>
+            </div>
+            <div class="stat">
+              <strong>UI</strong>
+              <small>Design</small>
+            </div>
+            <div class="stat">
+              <strong>DM</strong>
+              <small>Instagram</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What <span>We Do</span></h2>
+
+      <div class="services">
+        <div class="service-card">
+          <div class="icon">💻</div>
+          <h3>Website Development</h3>
+          <p>Custom, fast, and responsive websites for businesses and personal brands.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🚀</div>
+          <h3>Landing Pages</h3>
+          <p>High-converting single pages for offers, services, and campaigns.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">👤</div>
+          <h3>Portfolio Websites</h3>
+          <p>Beautiful websites to showcase your skills, work, and personal brand.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🏢</div>
+          <h3>Business Websites</h3>
+          <p>Professional websites for shops, services, startups, and local businesses.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <h3>UI/UX Design</h3>
+          <p>Modern and user-friendly designs with clean layouts and smooth experience.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🛠️</div>
+          <h3>Website Maintenance</h3>
+          <p>Updates, backups, corrections, and ongoing website support.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🏷️</div>
+          <h3>Basic Branding</h3>
+          <p>Logo direction, color theme, brand style, and identity setup.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🌐</div>
+          <h3>Digital Presence Setup</h3>
+          <p>Set up your online presence with website, profile, and basic digital strategy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Who Can <span>Work With Us?</span></h2>
+
+      <div class="collab-grid">
+        <div class="skill-card">
+          <div class="icon">👨‍💻</div>
+          <h3>Coding / Web Development</h3>
+          <p>Frontend, backend, full-stack, or learning developers.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">🖌️</div>
+          <h3>UI/UX Design</h3>
+          <p>People who can design clean website and app layouts.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">🖼️</div>
+          <h3>Graphic Design</h3>
+          <p>Logo, posters, banners, social media creatives, and branding.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">🎬</div>
+          <h3>Content Creation</h3>
+          <p>Reels, posts, scripts, ideas, and creative content planning.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">📢</div>
+          <h3>Digital Marketing</h3>
+          <p>Promotion, social media growth, ads knowledge, and strategy.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">🎞️</div>
+          <h3>Video Editing</h3>
+          <p>Short videos, reels, business promo videos, and edits.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">💼</div>
+          <h3>Freelancing / Client Work</h3>
+          <p>People interested in working on real client projects.</p>
+        </div>
+
+        <div class="skill-card">
+          <div class="icon">🎓</div>
+          <h3>Students / Learners</h3>
+          <p>Students with skills who want experience and portfolio work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <h2>Interested to work with VisionWeb Labs?</h2>
+        <p>Instagram DM is the only contact method. Message us and tell your skills.</p>
+      </div>
+
+      <a class="dm-btn" href="https://www.instagram.com/visionweb_labs/" target="_blank">
+        DM on Instagram
+      </a>
+    </section>
+
+    <footer class="footer">
+      <p>VisionWeb Labs — Design. Develop. Digitalize.</p>
+      <p>@visionweb_labs</p>
+      <p>Instagram DMs only</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
